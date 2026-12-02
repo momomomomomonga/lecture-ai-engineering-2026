@@ -9,15 +9,72 @@
 
 ```text
 
+
+  # aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::801829805030:role/simplechat-shared-bedrock"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
+
+
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：Releasing state lock. This may take a few moments...Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`："EWDHYOQR2KVTO"
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+(aie2026-exercises) @momomomomomonga ➜ /workspaces/lecture-ai-engineering-2026/simplechat/terraform (lec07) $ aws logs tail "/aws/lambda/$(terraform output -raw chat_lambda_function_name)" --since 10m \ction_name)" --since 10m \
+  --filter-pattern '?"Using model" ?"Bedrock response" ?REPORT'
+2026-12-02T13:55:10.417000+00:00 2026/12/02/[$LATEST]7b98f6e5eda44f5390b8b73abfb00d3e Using model: us.amazon.nova-lite-v1:0
+2026-12-02T13:55:11.666000+00:00 2026/12/02/[$LATEST]7b98f6e5eda44f5390b8b73abfb00d3e Bedrock response: {"output": {"message": {"content": [{"text": "こんばんは！ようこそ！ここまでお越しいただき、ありがとうございます。何かお手伝いできることはありますか？何か質問や話したいことがありましたら、どうぞお気軽にどうぞ！"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 16, "outputTokens": 51, "totalTokens": 67, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-02T13:55:11.668000+00:00 2026/12/02/[$LATEST]7b98f6e5eda44f5390b8b73abfb00d3e REPORT RequestId: bcc94011-2c61-45f9-a558-a04256e1f494    Duration: 3067.48 ms    Billed Duration: 3422 ms        Memory Size: 128 MB      Max Memory Used: 90 MB  Init Duration: 354.32 ms
+2026-12-02T13:55:35.341000+00:00 2026/12/02/[$LATEST]7b98f6e5eda44f5390b8b73abfb00d3e Using model: us.amazon.nova-lite-v1:0
+2026-12-02T13:55:37.223000+00:00 2026/12/02/[$LATEST]7b98f6e5eda44f5390b8b73abfb00d3e Bedrock response: {"output": {"message": {"content": [{"text": "松尾研究所とこのボットは、開発や運用に関して関係があります。具体的には、松尾研究所は人工知能や機械学習の分野で研究開発を行っており、このボットはその研究成果の一部として開発されたものです。また、このボットは松尾研究所が提供するサービスの一部として運用されています。\n\n松尾研究所は、人工知能や機械学習に関する研究開発を行っており、その成果を社会に還元することを目的としています。このボットも、そのような目的の一環として開発されたものです。具体的には、このボットは松尾研究所が開発した自然言語処理技術や対話技術を活用して、ユーザーとの会話を可能にしています。\n\nこのボットは、松尾研究所が提供するサービスの一部として運用されています。具体的には、このボットは松尾研究所が提供するクラウドサービス「AI Platform」上に展開されており、ユーザーはインターネットを通じてアクセスすることができます。また、このボットは松尾研究所が提供するAPIを利用して、他のアプリケーションやサービスと連携することもできます。\n\n以上のように、このボットは松尾研究所と深いつながりを持っており、松尾研究所が提供する技術やサービスの一部として位置づけられています。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 85, "outputTokens": 277, "totalTokens": 362, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-02T13:55:37.237000+00:00 2026/12/02/[$LATEST]7b98f6e5eda44f5390b8b73abfb00d3e REPORT RequestId: a2b93612-2ec7-4076-ae7e-9e6c0a25e523    Duration: 1896.05 ms    Billed Duration: 1897 ms        Memory Size: 128 MB      Max Memory Used: 90 MB
 ```
 
 - 気づき・疑問：
@@ -26,11 +83,57 @@
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
+- どこまで進んだか：基礎 
 - やったこと：
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
+
+動作
+時刻: 2026-12-02 13:55頃 (UTC)
+使用モデル: us.amazon.nova-lite-v1:0
+入力トークン数: 16
+出力トークン数: 51
+合計トークン数: 67
+実行時間: 約3.1秒
+CloudWatch Logsで「Using model」「Bedrock response」「REPORT」を確認した。 LambdaからBedrockの呼び出しが成功し、応答が返却されていることを確認した。
+
+
+公開範囲
+
+
+画面URLは CloudFront 経由で公開される
+API は API Gateway 経由で公開される
+サインアップできるユーザーは terraform.tfvars に登録したメールアドレスのみ
+API (/chat) は Cognito 認証が必要
+ログインせずに API を呼ぶと 401 Unauthorized が返る
+
+
+構成
+
+画面(Web) ├─ CloudFront └─ S3
+
+認証 ├─ Cognito User Pool └─ Cognito User Pool Client
+
+API └─ API Gateway
+
+チャット処理 └─ Lambda
+
+生成AI └─ Amazon Bedrock
+
+ログ └─ CloudWatch Logs
+
+
+
+
+
+
 - AI ツールを使った箇所と、自分で確かめた範囲：
+AIツールは、Terraformの出力結果やAWSサービスの役割を理解するための補助として利用した。一方で、plan/applyの実行、terraform outputの確認、curlによる疎通確認、CloudWatch Logsの確認は自分で行った。特に401 Unauthorizedが返ることから、Cognito認証が有効になっていることを自分で確認した。
+
+
 - 気づき・疑問：
+
+CloudFrontの作成に3分以上かかり、他のリソースよりかなり時間がかかることが分かった。また、Lambda自体は正常に動作していても、Cognito認証が設定されているため、ログインしていない状態ではAPIにアクセスできないことを401エラーから確認できた。Terraformのplanを読むことで、適用前にどのAWSサービスが作成されるか把握できる重要性を感じた。
+
 
 ### 実装 の記録
 
